@@ -2,7 +2,7 @@ api:
   replicaCount: 2
   image:
     repository: vadzou/mon-api-spring
-    tag: "v1"
+    tag: "latest"
     pullPolicy: Always
   service:
     type: NodePort

@@ -9,6 +9,8 @@ RUN mvn clean package -DskipTests
 FROM eclipse-temurin:21-jre-alpine
 WORKDIR /app
 
+RUN apk update && apk upgrade --no-cache
+
 # Bonnes pratiques sécurité : ne jamais tourner en root
 RUN addgroup -S spring && adduser -S spring -G spring
 USER spring:spring
@@ -16,17 +18,3 @@ USER spring:spring
 COPY --from=build /app/target/*.jar app.jar
 EXPOSE 8080
 ENTRYPOINT ["java", "-jar", "/app/app.jar"]
-
-## Etape 3 : PostgreSQl 
-FROM postgres:15.20-alpine3.24 as postgres
-
-ARG POSTGRES_USER
-ARG POSTGRES_PASSWORD
-ARG POSTGRES_DB
-# Définir les variables d'environnement pour le mot de passe et l'utilisateur
-ENV POSTGRES_USER=${POSTGRES_USER}
-ENV POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
-ENV POSTGRES_DB=${POSTGRES_DB}
-
-# Exposer le port PostgreSQL
-EXPOSE 5432

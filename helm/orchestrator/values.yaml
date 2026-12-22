@@ -1,0 +1,25 @@
+api:
+  replicaCount: 2
+  image:
+    repository: vadzou/mon-api-spring
+    tag: "v1"
+    pullPolicy: Always
+  service:
+    type: NodePort
+    port: 8080
+    nodePort: 30081
+  resources:
+    requests:
+      memory: "256Mi"
+      cpu: "100m"
+    limits:
+      memory: "512Mi"
+      cpu: "500m"
+
+postgres:
+  image: postgres:16-alpine
+  db: k8-api
+  user: k8-user
+  secretName: postgres-secret   # On réutilise ton Secret créé depuis .env
+  storage: 1Gi
+  port: 5432
